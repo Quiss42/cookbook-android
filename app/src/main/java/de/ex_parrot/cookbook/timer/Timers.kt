@@ -120,8 +120,18 @@ object TimerController {
     suspend fun cancel(context: Context, timerId: Int) {
         TimerStore(context).remove(timerId)
         context.getSystemService(AlarmManager::class.java).cancel(finishIntent(context, timerId))
-        NotificationManagerCompat.from(context).cancel(timerId)
+        NotificationManagerCompat.from(context).apply {
+            cancel(timerId)
+            cancel(alarmNotificationId(timerId))
+        }
     }
+
+    /**
+     * The finished alarm gets its own notification id. Replacing the countdown
+     * notification would count as an update, and Android does not open the
+     * full-screen alarm page for updates.
+     */
+    private fun alarmNotificationId(timerId: Int) = -timerId
 
     /** Re-creates alarms (after reboot or app update); expired timers are reported as done. */
     suspend fun restoreAll(context: Context) {
@@ -162,7 +172,8 @@ object TimerController {
             .build()
         // Keeps ringing until the notification is tapped, stopped or swiped away.
         notification.flags = notification.flags or Notification.FLAG_INSISTENT
-        notify(context, timerId, notification)
+        NotificationManagerCompat.from(context).cancel(timerId)
+        notify(context, alarmNotificationId(timerId), notification)
     }
 
     private fun runningNotification(context: Context, timer: CookingTimer) =
