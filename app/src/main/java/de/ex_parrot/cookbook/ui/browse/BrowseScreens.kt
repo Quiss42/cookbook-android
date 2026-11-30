@@ -93,6 +93,8 @@ fun CategoriesScreen(
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.app_name)) },
+                // Lower than the default 64 dp, so the gap to the tiles is about the gap between them.
+                expandedHeight = 48.dp,
                 scrollBehavior = scrollBehavior,
                 actions = {
                     IconButton(onClick = onSearch) {
@@ -143,7 +145,7 @@ fun CategoriesScreen(
                 }
                 LazyVerticalGrid(
                     columns = GridCells.Fixed(columns.coerceIn(1, 6)),
-                    contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 88.dp),
+                    contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 88.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     modifier = Modifier.fillMaxSize(),
