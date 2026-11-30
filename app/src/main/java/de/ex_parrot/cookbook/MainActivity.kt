@@ -4,6 +4,7 @@ import androidx.core.net.toUri
 import androidx.compose.ui.platform.LocalResources
 import android.Manifest
 import android.content.Intent
+import android.content.res.Configuration
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
@@ -23,6 +24,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.navigationBars
@@ -263,7 +265,12 @@ private fun MainNavigation(container: AppContainer, session: Session, settings: 
                 onNewRecipe = { nav.navigate(EditRecipeRoute()) },
                 onImport = { nav.navigate(ImportRoute()) },
                 onTimers = { nav.navigate(TimersRoute) },
-                columns = settings.categoryColumns,
+                // Separate settings for portrait and landscape, so tiles keep a sensible size when turning.
+                columns = if (LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE) {
+                    settings.categoryColumnsLandscape
+                } else {
+                    settings.categoryColumns
+                },
             )
         }
         composable<RecipeListRoute> { entry ->

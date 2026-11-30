@@ -257,4 +257,6 @@
     <string name="alarm_screen_title">Alarm über dem Sperrbildschirm zeigen?</string>
     <string name="alarm_screen_text">Android zeigt beim Ablauf eines Timers derzeit nur eine kleine Benachrichtigung. Erlaube Cookbook Vollbildbenachrichtigungen, damit der Alarm das Display einschaltet und über dem Sperrbildschirm erscheint.</string>
     <string name="alarm_screen_open_settings">Einstellungen öffnen</string>
+    <string name="settings_columns_portrait">Hochformat</string>
+    <string name="settings_columns_landscape">Querformat</string>
 </resources>

@@ -41,7 +41,10 @@ data class AppSettings(
     val dynamicColor: Boolean = true,
     val keepScreenOn: Boolean = true,
     /** Categories per row on the start screen (1-3). */
+    /** Categories per row in portrait mode (1–3). */
     val categoryColumns: Int = 2,
+    /** Categories per row in landscape mode (2–6). */
+    val categoryColumnsLandscape: Int = 4,
     val checkUpdatesOnStart: Boolean = false,
 )
 
@@ -50,6 +53,7 @@ class SettingsStore(private val context: Context) {
     private val dynamicColorKey = booleanPreferencesKey("dynamic_color")
     private val keepScreenOnKey = booleanPreferencesKey("keep_screen_on")
     private val categoryColumnsKey = intPreferencesKey("category_columns")
+    private val categoryColumnsLandscapeKey = intPreferencesKey("category_columns_landscape")
     private val checkUpdatesKey = booleanPreferencesKey("check_updates_on_start")
 
     val settings: Flow<AppSettings> = context.settingsDataStore.data.map { prefs ->
@@ -59,6 +63,7 @@ class SettingsStore(private val context: Context) {
             dynamicColor = prefs[dynamicColorKey] ?: true,
             keepScreenOn = prefs[keepScreenOnKey] ?: true,
             categoryColumns = (prefs[categoryColumnsKey] ?: 2).coerceIn(1, 3),
+            categoryColumnsLandscape = (prefs[categoryColumnsLandscapeKey] ?: 4).coerceIn(2, 6),
             checkUpdatesOnStart = prefs[checkUpdatesKey] ?: false,
         )
     }
@@ -77,6 +82,10 @@ class SettingsStore(private val context: Context) {
 
     suspend fun setCategoryColumns(columns: Int) {
         context.settingsDataStore.edit { it[categoryColumnsKey] = columns.coerceIn(1, 3) }
+    }
+
+    suspend fun setCategoryColumnsLandscape(columns: Int) {
+        context.settingsDataStore.edit { it[categoryColumnsLandscapeKey] = columns.coerceIn(2, 6) }
     }
 
     suspend fun setKeepScreenOn(enabled: Boolean) {

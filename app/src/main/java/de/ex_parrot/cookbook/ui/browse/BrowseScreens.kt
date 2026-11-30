@@ -142,7 +142,7 @@ fun CategoriesScreen(
                     s.value.categories.forEach { add(it.name to it.recipeCount) }
                 }
                 LazyVerticalGrid(
-                    columns = GridCells.Fixed(columns.coerceIn(1, 3)),
+                    columns = GridCells.Fixed(columns.coerceIn(1, 6)),
                     contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 88.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -170,18 +170,18 @@ private fun CategoryCard(columns: Int, title: String, count: Int, imageUrl: Stri
         RecipeImage(
             url = imageUrl,
             imageLoader = session.imageLoader,
-            // Wide pictures for one column, 4:3 for two or three.
+            // Wide pictures for one column, 4:3 for more.
             modifier = Modifier.fillMaxWidth().aspectRatio(if (columns == 1) 16f / 9f else 4f / 3f),
         )
         Column(
             Modifier.padding(
-                horizontal = if (columns == 3) 8.dp else 12.dp,
+                horizontal = if (columns >= 3) 8.dp else 12.dp,
                 vertical = if (columns == 1) 10.dp else 5.dp,
             ),
         ) {
             Text(
                 title,
-                style = if (columns == 3) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleMedium,
+                style = if (columns >= 3) MaterialTheme.typography.titleSmall else MaterialTheme.typography.titleMedium,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

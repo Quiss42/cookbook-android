@@ -112,14 +112,19 @@ fun SettingsScreen(
             }
             ListItem(
                 supportingContent = {
-                    SingleChoiceSegmentedButtonRow(Modifier.padding(top = 8.dp)) {
-                        (1..3).forEach { count ->
-                            SegmentedButton(
-                                selected = settings.categoryColumns == count,
-                                onClick = { scope.launch { settingsStore.setCategoryColumns(count) } },
-                                shape = SegmentedButtonDefaults.itemShape(index = count - 1, count = 3),
-                            ) { Text("$count") }
-                        }
+                    Column {
+                        ColumnChoice(
+                            label = stringResource(R.string.settings_columns_portrait),
+                            options = 1..3,
+                            selected = settings.categoryColumns,
+                            onSelect = { scope.launch { settingsStore.setCategoryColumns(it) } },
+                        )
+                        ColumnChoice(
+                            label = stringResource(R.string.settings_columns_landscape),
+                            options = 2..6,
+                            selected = settings.categoryColumnsLandscape,
+                            onSelect = { scope.launch { settingsStore.setCategoryColumnsLandscape(it) } },
+                        )
                     }
                 },
             ) { Text(stringResource(R.string.settings_category_columns)) }
@@ -310,4 +315,20 @@ private fun SwitchItem(title: String, subtitle: String, checked: Boolean, onChan
         trailingContent = { Switch(checked = checked, onCheckedChange = null) },
         modifier = Modifier.clickable { onChange(!checked) },
     ) { Text(title) }
+}
+
+/** A labelled row of segmented buttons for the number of categories per row. */
+@Composable
+private fun ColumnChoice(label: String, options: IntRange, selected: Int, onSelect: (Int) -> Unit) {
+    Text(label, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 12.dp, bottom = 4.dp))
+    SingleChoiceSegmentedButtonRow {
+        val count = options.count()
+        options.forEachIndexed { index, value ->
+            SegmentedButton(
+                selected = selected == value,
+                onClick = { onSelect(value) },
+                shape = SegmentedButtonDefaults.itemShape(index = index, count = count),
+            ) { Text("$value") }
+        }
+    }
 }

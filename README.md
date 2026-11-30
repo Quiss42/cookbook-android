@@ -32,7 +32,8 @@ Updates install over the previous version. The app can also look for new release
 - Login and offline data are excluded from backups and device transfers
 
 **Browsing**
-- Categories with cover photos, 1–3 per row (configurable), "All recipes" and "Uncategorized"
+- Categories with cover photos, per row configurable separately for portrait (1–3) and
+  landscape (2–6), "All recipes" and "Uncategorized"
 - Recipe lists with thumbnails, pull to refresh
 - Server-side search (names, keywords, categories)
 

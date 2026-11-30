@@ -272,4 +272,6 @@
     <string name="alarm_screen_title">Show alarm over the lock screen?</string>
     <string name="alarm_screen_text">Android currently only shows a small notification when a timer ends. Allow full-screen notifications for Cookbook so that the alarm turns on the screen and appears over the lock screen.</string>
     <string name="alarm_screen_open_settings">Open settings</string>
+    <string name="settings_columns_portrait">Portrait</string>
+    <string name="settings_columns_landscape">Landscape</string>
 </resources>
