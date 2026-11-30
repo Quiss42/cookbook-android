@@ -269,4 +269,7 @@
     </plurals>
     <string name="other_account_continue">Continue</string>
     <string name="timer_open">Open timers</string>
+    <string name="alarm_screen_title">Show alarm over the lock screen?</string>
+    <string name="alarm_screen_text">Android currently only shows a small notification when a timer ends. Allow full-screen notifications for Cookbook so that the alarm turns on the screen and appears over the lock screen.</string>
+    <string name="alarm_screen_open_settings">Open settings</string>
 </resources>

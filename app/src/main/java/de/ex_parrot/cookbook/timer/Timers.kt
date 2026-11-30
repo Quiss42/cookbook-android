@@ -13,7 +13,9 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.media.AudioAttributes
 import android.media.RingtoneManager
+import androidx.core.net.toUri
 import android.os.Build
+import android.provider.Settings
 import android.os.Bundle
 import android.util.Log
 import androidx.core.app.NotificationCompat
@@ -107,6 +109,19 @@ object TimerController {
         val channel = context.getSystemService(NotificationManager::class.java).getNotificationChannel(CHANNEL_ALARM)
         return channel == null || channel.importance != NotificationManager.IMPORTANCE_NONE
     }
+
+    /** False if Android does not allow the alarm page over the lock screen (Android 14+ asks the user). */
+    fun canShowAlarmScreen(context: Context): Boolean =
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE ||
+            context.getSystemService(NotificationManager::class.java).canUseFullScreenIntent()
+
+    /** The system page where the user allows full-screen notifications for this app. */
+    fun alarmScreenSettings(context: Context): Intent =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, "package:${context.packageName}".toUri())
+        } else {
+            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+        }
 
     suspend fun start(context: Context, recipeId: String, title: String, durationMillis: Long): CookingTimer {
         val timer = CookingTimer(

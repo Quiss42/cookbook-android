@@ -43,4 +43,6 @@ class AppContainer(app: Application) {
     val availableUpdate = MutableStateFlow<UpdateInfo?>(null)
     /** The automatic check runs once per app start. */
     var startupUpdateCheckDone = false
+    /** The hint about the lock-screen alarm is shown at most once per app start. */
+    var alarmScreenHintShown = false
 }

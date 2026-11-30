@@ -46,6 +46,7 @@ import de.ex_parrot.cookbook.ui.browse.RecipeListScreen
 import de.ex_parrot.cookbook.ui.browse.RecipeListViewModel
 import de.ex_parrot.cookbook.ui.components.LoadingView
 import de.ex_parrot.cookbook.ui.components.OfflineBanner
+import de.ex_parrot.cookbook.ui.dialogs.AlarmScreenPermissionDialog
 import de.ex_parrot.cookbook.ui.dialogs.ConflictDialog
 import de.ex_parrot.cookbook.ui.dialogs.LoginExpiredDialog
 import de.ex_parrot.cookbook.ui.dialogs.UpdateDialog
@@ -218,6 +219,18 @@ private fun MainNavigation(container: AppContainer, session: Session, settings: 
         )
     }
 
+    // Android 14+: the alarm over the lock screen needs the user's permission.
+    var askAlarmScreen by remember { mutableStateOf(false) }
+    if (askAlarmScreen) {
+        AlarmScreenPermissionDialog(
+            onOpenSettings = {
+                askAlarmScreen = false
+                runCatching { context.startActivity(TimerController.alarmScreenSettings(context)) }
+            },
+            onDismiss = { askAlarmScreen = false },
+        )
+    }
+
     // The app password was revoked: offer to log in again (offline changes are kept).
     // Same for a changed self-signed certificate: logging in again shows the new one for confirmation.
     val loginExpired by session.loginExpired.collectAsStateWithLifecycle()
@@ -284,6 +297,10 @@ private fun MainNavigation(container: AppContainer, session: Session, settings: 
                     container.scope.launch {
                         TimerController.start(context.applicationContext, recipe.id, recipe.name, duration.toMillis())
                         Toast.makeText(context, R.string.timer_started, Toast.LENGTH_SHORT).show()
+                    }
+                    if (!TimerController.canShowAlarmScreen(context) && !container.alarmScreenHintShown) {
+                        container.alarmScreenHintShown = true
+                        askAlarmScreen = true
                     }
                 },
             )

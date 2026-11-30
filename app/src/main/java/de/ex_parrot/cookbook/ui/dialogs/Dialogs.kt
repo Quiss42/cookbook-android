@@ -121,3 +121,15 @@ fun ConfirmOtherAccountDialog(previousAccount: String, waitingChanges: Int, onAc
         dismissButton = { TextButton(onClick = onDecline) { Text(stringResource(R.string.cancel)) } },
     )
 }
+
+/** Explains that the timer alarm can only appear over the lock screen with the user's permission. */
+@Composable
+fun AlarmScreenPermissionDialog(onOpenSettings: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.alarm_screen_title)) },
+        text = { Text(stringResource(R.string.alarm_screen_text)) },
+        confirmButton = { TextButton(onClick = onOpenSettings) { Text(stringResource(R.string.alarm_screen_open_settings)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.later)) } },
+    )
+}
