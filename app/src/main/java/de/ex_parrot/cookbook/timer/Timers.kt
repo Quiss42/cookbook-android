@@ -1,6 +1,7 @@
 package de.ex_parrot.cookbook.timer
 
 import android.Manifest
+import android.app.ActivityOptions
 import android.app.AlarmManager
 import android.app.Notification
 import android.app.NotificationChannel
@@ -13,6 +14,8 @@ import android.content.pm.PackageManager
 import android.media.AudioAttributes
 import android.media.RingtoneManager
 import android.os.Build
+import android.os.Bundle
+import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
@@ -74,6 +77,7 @@ object TimerController {
     const val ACTION_CANCEL = "de.ex_parrot.cookbook.TIMER_CANCEL"
     const val EXTRA_TIMER_ID = "timer_id"
     const val EXTRA_OPEN_TIMERS = "open_timers"
+    const val LOG_TAG = "CookbookTimer"
 
     fun createChannels(context: Context) {
         val manager = context.getSystemService(NotificationManager::class.java)
@@ -173,6 +177,10 @@ object TimerController {
         // Keeps ringing until the notification is tapped, stopped or swiped away.
         notification.flags = notification.flags or Notification.FLAG_INSISTENT
         NotificationManagerCompat.from(context).cancel(timerId)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            val manager = context.getSystemService(NotificationManager::class.java)
+            Log.i(LOG_TAG, "Timer $timerId finished; full-screen allowed: ${manager.canUseFullScreenIntent()}")
+        }
         notify(context, alarmNotificationId(timerId), notification)
     }
 
@@ -220,7 +228,26 @@ object TimerController {
             timer.id,
             TimerAlarmActivity.intent(context, timer.id, timer.title),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            backgroundStartAllowed(),
         )
+
+    /**
+     * Since Android 15, a PendingIntent may only start an activity from the
+     * background if its creator allows it. The system opens the alarm page
+     * while the app is not in front, so it is allowed here.
+     */
+    private fun backgroundStartAllowed(): Bundle? = when {
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA -> ActivityOptions.makeBasic()
+            .setPendingIntentCreatorBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOW_ALWAYS)
+            .toBundle()
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE -> ActivityOptions.makeBasic()
+            .setPendingIntentCreatorBackgroundActivityStartMode(legacyAllowedMode())
+            .toBundle()
+        else -> null
+    }
+
+    @Suppress("DEPRECATION")
+    private fun legacyAllowedMode() = ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED
 
     private fun openAppIntent(context: Context, timerId: Int): PendingIntent =
         PendingIntent.getActivity(
