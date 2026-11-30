@@ -51,6 +51,8 @@ class TimerAlarmActivity : ComponentActivity() {
             @Suppress("DEPRECATION")
             window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON)
         }
+        // Stays visible while the alarm rings, instead of the lock screen's short timeout.
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         val timerId = intent.getIntExtra(TimerController.EXTRA_TIMER_ID, 0)
         val title = intent.getStringExtra(EXTRA_TITLE).orEmpty()
         setContent {
