@@ -28,7 +28,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.delay
 import de.ex_parrot.cookbook.MainActivity
 import de.ex_parrot.cookbook.R
 import de.ex_parrot.cookbook.data.AppSettings
@@ -55,6 +58,19 @@ class TimerAlarmActivity : ComponentActivity() {
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         val timerId = intent.getIntExtra(TimerController.EXTRA_TIMER_ID, 0)
         val title = intent.getStringExtra(EXTRA_TITLE).orEmpty()
+        // Stopped or swiped away in the notification (or via "clear all"): close the page too,
+        // so it does not keep the screen on.
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                while (true) {
+                    if (!TimerController.isAlarmShowing(applicationContext, timerId)) {
+                        finish()
+                        break
+                    }
+                    delay(1_000)
+                }
+            }
+        }
         setContent {
             CookbookTheme(AppSettings()) {
                 Surface(Modifier.fillMaxSize()) {

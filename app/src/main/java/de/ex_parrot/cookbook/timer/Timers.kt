@@ -152,6 +152,11 @@ object TimerController {
      */
     private fun alarmNotificationId(timerId: Int) = -timerId
 
+    /** True while the "time is up" notification of [timerId] is still shown (i.e. ringing). */
+    fun isAlarmShowing(context: Context, timerId: Int): Boolean =
+        context.getSystemService(NotificationManager::class.java).activeNotifications
+            .any { it.id == alarmNotificationId(timerId) }
+
     /** Re-creates alarms (after reboot or app update); expired timers are reported as done. */
     suspend fun restoreAll(context: Context) {
         val now = System.currentTimeMillis()
@@ -247,9 +252,11 @@ object TimerController {
         )
 
     /**
-     * Since Android 15, a PendingIntent may only start an activity from the
-     * background if its creator allows it. The system opens the alarm page
-     * while the app is not in front, so it is allowed here.
+     * Lets the system start the alarm page from the background. Android 14
+     * (API 34) added this opt-in for the creator of a PendingIntent; since
+     * Android 15 it is required for apps targeting API 35 or higher, otherwise
+     * the start is blocked. Android 16 (API 36) replaced the constant with
+     * MODE_BACKGROUND_ACTIVITY_START_ALLOW_ALWAYS.
      */
     private fun backgroundStartAllowed(): Bundle? = when {
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA -> ActivityOptions.makeBasic()

@@ -36,6 +36,9 @@ android {
     defaultConfig {
         applicationId = "de.ex_parrot.cookbook"
         minSdk = 26
+        // Deliberately 36 (lint baseline: OldTargetApi). Targeting 37 makes Android 17 require the
+        // ACCESS_LOCAL_NETWORK runtime permission for servers in the home network and enables
+        // certificate transparency by default; revisit together with a permission request.
         targetSdk = 36
         versionName = project.findProperty("APP_VERSION_NAME") as String? ?: "0.0.0"
         versionCode = versionCodeOf(versionName!!)
@@ -117,6 +120,7 @@ dependencies {
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
     implementation(libs.androidx.work.runtime)
+    implementation(libs.androidx.exifinterface)
     debugImplementation(libs.androidx.compose.ui.tooling)
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
