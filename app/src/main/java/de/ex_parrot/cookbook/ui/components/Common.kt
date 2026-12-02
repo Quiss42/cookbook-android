@@ -116,7 +116,7 @@ fun RecipeImage(
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.5f),
                 // Grows with the tile instead of a fixed 24 dp.
-                modifier = Modifier.fillMaxSize(0.6f),
+                modifier = Modifier.fillMaxSize(0.7f),
             )
         }
     }
