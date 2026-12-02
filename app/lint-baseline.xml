@@ -34,20 +34,4 @@
             column="9"/>
     </issue>
 
-
-    <issue
-        id="IconXmlAndPng"
-        message="The following images appear both as density independent `.xml` files and as bitmap files: src/main/res/drawable-anydpi/ic_notification.xml, src/main/res/drawable-hdpi/ic_notification.png">
-        <location
-            file="src/main/res/drawable-xxhdpi/ic_notification.png"/>
-        <location
-            file="src/main/res/drawable-xhdpi/ic_notification.png"/>
-        <location
-            file="src/main/res/drawable-mdpi/ic_notification.png"/>
-        <location
-            file="src/main/res/drawable-hdpi/ic_notification.png"/>
-        <location
-            file="src/main/res/drawable-anydpi/ic_notification.xml"/>
-    </issue>
-
 </issues>
