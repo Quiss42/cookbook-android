@@ -25,6 +25,16 @@ class ModelsTest {
     }
 
     @Test
+    fun ingredientHeading_recognizesGroupHeadings() {
+        assertEquals("Boden", ingredientHeading("## Boden"))
+        assertEquals("Belag", ingredientHeading("  ## Belag  "))
+        assertNull(ingredientHeading("200 g Mehl"))
+        assertNull(ingredientHeading("##Boden"))
+        assertNull(ingredientHeading("## "))
+        assertNull(ingredientHeading("# Boden"))
+    }
+
+    @Test
     fun parseIsoDuration_readsServerValues() {
         assertEquals(Duration.ofMinutes(90), parseIsoDuration("PT1H30M"))
         assertEquals(Duration.ofMinutes(45), parseIsoDuration(" PT0H45M "))

@@ -39,6 +39,8 @@ Updates install over the previous version. The app can also look for new release
 
 **Recipe view**
 - Photo, description, servings, times, category, keywords, link to the original
+- Ingredient lines starting with "## " are shown as headings of ingredient groups
+  (e.g. "## Boden", "## Belag"), without checkbox
 - Ingredients and steps can be ticked off while cooking; the marks are kept per recipe
   for 12 hours, also when leaving the recipe or restarting the app
 - Nutrition per serving: calories, protein, fat, carbohydrates, sugar

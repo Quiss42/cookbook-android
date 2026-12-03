@@ -123,6 +123,17 @@ fun Duration.toIsoString(): String = "PT${toHours()}H${toMinutes() % 60}M"
 private val decimalNumber = Regex("""\d+(?:[.,]\d+)+""")
 
 /**
+ * An ingredient line starting with "## " is a heading for a group of
+ * ingredients (e.g. "## Boden", "## Belag"), as in the Cookbook web app.
+ * Returns the heading text, or null for a normal ingredient.
+ */
+fun ingredientHeading(line: String): String? {
+    val trimmed = line.trimStart()
+    if (!trimmed.startsWith("## ")) return null
+    return trimmed.removePrefix("## ").trim().takeIf { it.isNotEmpty() }
+}
+
+/**
  * Writes decimal numbers with the decimal separator of the phone's language,
  * e.g. "12.5 g" -> "12,5 g" in German. Numbers with exactly three digits after
  * the separator ("1.000 g") or several separators ("1.250.000") are left alone,

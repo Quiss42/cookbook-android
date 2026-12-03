@@ -39,6 +39,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -84,6 +85,7 @@ import android.widget.Toast
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import de.ex_parrot.cookbook.data.SHOWN_NUTRITION_KEYS
+import de.ex_parrot.cookbook.data.ingredientHeading
 import de.ex_parrot.cookbook.data.localizeDecimals
 
 @Composable
@@ -287,6 +289,17 @@ private fun RecipeContent(recipe: Recipe, session: Session, viewModel: RecipeVie
         if (recipe.ingredients.isNotEmpty()) {
             section("ingredients") { SectionTitle(stringResource(R.string.ingredients)) }
             itemsIndexed(recipe.ingredients, key = { i, _ -> "ing$i" }) { index, ingredient ->
+                // "## Boden": heading of a group of ingredients, without checkbox.
+                val heading = ingredientHeading(ingredient)
+                if (heading != null) {
+                    Text(
+                        localizeDecimals(heading),
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = if (index == 0) 4.dp else 14.dp, bottom = 4.dp),
+                    )
+                    return@itemsIndexed
+                }
                 val checked = index in viewModel.checkedIngredients
                 Row(
                     Modifier
